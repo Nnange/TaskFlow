@@ -6,7 +6,7 @@ import { FiKey } from "react-icons/fi";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { Login } from "../services/login.service";
 import { useDispatch } from "react-redux";
-import { login, setUser } from "../redux/authSlice";
+import { login } from "../redux/authSlice";
 import { IoMdClose } from "react-icons/io";
 import { store } from "../redux/store";
 import { useNavigate } from "react-router-dom";
@@ -129,8 +129,14 @@ export function LoginPage () {
                         </button> 
                     </div>
                     <div className="text-center text-sm text-gray-600">
-                        Don't have an account? 
-                        <a href="/" className="text-blue-600 hover:underline"> Sign Up</a>
+                        <span className="pr-2"> Don't have an account?</span>
+                        <button
+                            type="button" 
+                            className="text-blue-600 hover:underline cursor-pointer"
+                            onClick={() => navigate("/signup")}
+                        > 
+                        Sign Up
+                        </button>
                     </div>  
                 </form>
             </div>
