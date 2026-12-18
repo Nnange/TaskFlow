@@ -74,7 +74,7 @@ pipeline {
                     //  withCredentials passes sensitive information
                     withCredentials([
                     string(credentialsId: 'DB_PASSWORD', variable: 'SPRING_DATASOURCE_PASSWORD'),
-                    string(credentialsId: 'Gmail_Password', variable: 'GMAIL_PASSWORD'),
+                    string(credentialsId: 'TaskFlow_AppPassword', variable: 'GMAIL_PASSWORD'),
                     string(credentialsId: 'MAIL_USERNAME', variable: 'MAIL_USERNAME'),
                     string(credentialsId: 'JWT_SECRET_KEY', variable: 'JWT_SECRET_KEY')
                 ]){
