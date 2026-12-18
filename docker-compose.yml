@@ -15,7 +15,7 @@ services:
       - "9091:9091"
     restart: unless-stopped
     networks:
-      - football_football-network
+      - taskflow_network
 
   frontend:
     image: todo-frontend:latest
@@ -29,8 +29,8 @@ services:
       - "3001:80"
     restart: unless-stopped
     networks:
-      - football_football-network
+      - taskflow_network
 
 networks:
-  football_football-network:
+  taskflow_network:
     external: true

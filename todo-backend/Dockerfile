@@ -1,5 +1,5 @@
 # Spring Boot Dockerfile
-FROM eclipse-temurin:21 AS build
+FROM eclipse-temurin:25 AS build
 # Install Maven
 RUN apt-get update && \
     apt-get install -y maven && \
@@ -14,7 +14,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # 2. Runtime stage
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 
 WORKDIR /app
 
