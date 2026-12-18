@@ -71,5 +71,5 @@ The Jenkins pipeline (`Jenkinsfile`) supports `local`, `dev`, and `prod` profile
 | Variable | Description |
 |----------|-------------|
 | `spring.datasource.password` | PostgreSQL password |
-| `gmail.password` | Gmail app password for SMTP |
+| `spring.gmail.password` | Gmail app password for SMTP |
 | `SECRET_KEY` | JWT signing secret |

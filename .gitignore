@@ -44,3 +44,4 @@ yarn-error.log*
 next-env.d.ts
 
 todo-backend/src/main/resources/secrets.properties
+todo-backend/src/main/resources/secrets.properties

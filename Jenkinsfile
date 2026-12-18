@@ -75,6 +75,7 @@ pipeline {
                     withCredentials([
                     string(credentialsId: 'DB_PASSWORD', variable: 'SPRING_DATASOURCE_PASSWORD'),
                     string(credentialsId: 'Gmail_Password', variable: 'GMAIL_PASSWORD'),
+                    string(credentialsId: 'MAIL_USERNAME', variable: 'MAIL_USERNAME'),
                     string(credentialsId: 'JWT_SECRET_KEY', variable: 'JWT_SECRET_KEY')
                 ]){
 
@@ -82,7 +83,8 @@ pipeline {
                     sh '''
                         cat > src/main/resources/secrets.properties <<EOF
                         spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
-                        gmail.password=${GMAIL_PASSWORD}
+                        spring.gmail.password=${GMAIL_PASSWORD}
+                        spring.mail.username=${MAIL_USERNAME}
                         SECRET_KEY=${JWT_SECRET_KEY}
                         EOF
                     '''

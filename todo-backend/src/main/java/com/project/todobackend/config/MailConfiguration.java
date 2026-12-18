@@ -10,15 +10,18 @@ import java.util.Properties;
 
 @Configuration
 public class MailConfiguration {
-    @Value("${gmail.password}")
+    @Value("${spring.gmail.password}")
     private String gmailPassword;
+
+    @Value ("${spring.mail.username}")
+    private String gmailUsername;
 
     @Bean
     public JavaMailSender getJavaMailSender() {
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
         mailSender.setHost("smtp.gmail.com");
         mailSender.setPort(587);
-        mailSender.setUsername("kizanskolosh@gmail.com");
+        mailSender.setUsername(gmailUsername);
         mailSender.setPassword(gmailPassword);
         mailSender.setDefaultEncoding("UTF-8");
 
